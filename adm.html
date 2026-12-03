@@ -1,0 +1,211 @@
+<?php 
+session_start();
+echo "Bem vindo";
+echo $_SESSION['nome'];
+?>
+<!DOCTYPE html> 
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de reservas</title>
+    
+    <!-- Arquivos CSS do Leaflet via CDN oficial do unpkg -->
+   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+   
+   <link rel="stylesheet" href="adm.css">
+   <link rel="icon" type="image/png" href="Gemini_Generated_Image_dkm4t1dkm4t1dkm4__1_-removebg-preview.png">
+</head>
+<body>
+<header>
+    <div class="header_elementos">
+        <img src="logo_IF.png" >
+    </div>
+</header>
+<article>
+
+<div id="gerencia" class="cards-container">
+
+    <div class="option-card" onclick="gerensala()">
+        <div class="card-image">
+            <img src="img/salas.jpeg" alt="Salas">
+            <div class="overlay"></div>
+
+            <div class="card-title">
+                <h2>Salas</h2>
+                <p>Gerenciamento de Reservas</p>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <p>
+                Faça reservas e acompanhe a disponibilidade das salas.
+            </p>
+
+            <button onclick="gerensala();">
+                Acessar
+            </button>
+        </div>
+    </div>
+
+    <div class="option-card" onclick="gerenequi()">
+        <div class="card-image">
+            <img src="img/equipamentos.jpg" alt="Equipamentos">
+            <div class="overlay"></div>
+
+            <div class="card-title">
+                <h2>Equipamentos</h2>
+                <p>Gerenciamento de reservas </p>
+            </div>
+        </div>
+
+        <div class="card-body">
+            <p>
+                Faça reservas e acompanhe a disponibilidade dos equipamentos.
+            </p>
+
+            <button onclick="gerenequi();">
+                Acessar
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<div id="salas" class="salas">
+    <div class="headercard">
+        <h2>Gerenciar Salas</h2>
+        <button class="buttoncard" onclick="voltar()">Voltar</button>
+    </div>
+    <div class="card">
+        <div id="map"></div>
+        <!--  <div>
+         <button onclick="reset()">reset</button> 
+        </div>-->
+        
+        <!-- CLASSES NOVAS APLICADAS AQUI -->
+        
+        <div id="painel-lateral" class="painel-lateral">
+                <h3>Selecione um local:</h3>
+
+            <div>
+                <div id="botoes-salas-container" class="botoes-container">
+                    <p id="aviso-vazio" class="texto-informativo-italico">
+                        Nenhuma sala criada. Crie uma sala para começar!
+                    </p>
+                </div>
+            </div>
+            <hr class="divisor-painel">
+
+            <div id="conteudo-sala">
+                <p class="texto-informativo">Clique em um botão acima ou em um ponto no mapa para ver os detalhes da sala aqui.</p>
+            </div>
+        </div>
+
+        <div>
+         <div id="nova-sala" class="conteudo-flex-coluna">
+               <div class="flex-sub-header">
+                    <h4 class="titulo-secao">Criar nova sala</h4>
+                    <button onclick="editar()" class="btn-acao btn-azul-margin">Editar sala</button>
+                </div>
+                
+                <div class="formulario-card">
+                    <h4 class="subtitulo-formulario">Local da sala</h4>
+                                    
+                    <label class="label-padrao-15">Nome da sala:</label>
+                    <input type="text" id="nome-sala" placeholder="Digite o nome da sala" class="input-padrao mb-10">
+                
+                    <label class="label-padrao-15">Informações da sala:</label>    
+                    <textarea id="nova-info-sala" placeholder="Digite as Informações da sala:" class="textarea-padrao"></textarea>                
+                
+                    <label class="label-padrao-12">Largura(M):</label>
+                    <input type="number" id="novo-tamanho-x" placeholder="insira o tamanho" value="" min="5" max="200" class="input-padrao mb-10">
+                                         
+                    <label class="label-padrao-12">Altura(M):</label>
+                    <input type="number" id="novo-tamanho-y" placeholder="insira o tamanho" value="" min="5" max="200" class="input-padrao mb-10">
+
+                    <label class="label-funcionamento">Horário de Funcionamento:</label>
+                        <div class="flex-linha-gap10 mb-10">
+                            <div class="flex-1">
+                                <span class="span-legenda-hora">Abertura:</span>
+                                <input type="time" id="hora-reserva-ini" value="08:00" class="input-padrao">
+                            </div>
+                            <div class="flex-1">
+                                <span class="span-legenda-hora">Fechamento:</span>
+                                <input type="time" id="hora-reserva-fim" value="18:00" class="input-padrao">
+                            </div>
+                        </div>
+                </div>
+        </div>
+        
+         <div id="editar-sala-container" class="conteudo-flex-coluna display-none" >
+                <div id="mensagem-selecione-editar">
+                    <p class="texto-informativo-italico">"Selecione uma sala para iniciar a edição"</p>
+                    <button onclick="criar()" class="btn-acao btn-verde-margin">Criar sala</button>
+                </div>
+
+                <div id="formulario-edicao">
+                    <div>
+                        <div class="flex-sub-header">
+                            <h4 class="titulo-secao">Editar sala</h4>
+                            <button onclick="criar()" class="btn-acao btn-verde-margin">Criar sala</button>
+                        </div>
+                        
+                        <div class="formulario-card">
+                            <h4 class="subtitulo-formulario">local da sala</h4>
+                                                        
+                            <label class="label-padrao-15">Nome da sala:</label>
+                            <input type="text" id="editar-nome-sala" placeholder="Digite o nome da sala" class="input-padrao mb-10">
+                        
+                            <label class="label-padrao-15">Informações da sala:</label>    
+                            <textarea id="editar-info-sala" placeholder="Digite as Informações da sala:" class="textarea-padrao box-sizing-border"></textarea>                
+                        
+                            <label class="label-padrao-12">Largura(M):</label>
+                            <input type="number" id="editar-tamanho-x" placeholder="insira o tamanho" min="5" max="200" class="input-padrao mb-10">
+                                                            
+                            <label class="label-padrao-12">Altura(M):</label>
+                            <input type="number" id="editar-tamanho-y" placeholder="insira o tamanho" min="5" max="200" class="input-padrao mb-10">
+                            
+                            <label class="label-funcionamento">Horário de Funcionamento:</label>
+                                <div class="flex-linha-gap10 mb-10">
+                                    <div class="flex-1">
+                                        <span class="span-legenda-hora">Abertura:</span>
+                                        <input type="time" id="editar-hora-abertura" value="08:00" class="input-padrao">
+                                    </div>
+                                    <div class="flex-1">
+                                        <span class="span-legenda-hora">Fechamento:</span>
+                                        <input type="time" id="editar-hora-fechamento" value="18:00" class="input-padrao">
+                                    </div>
+                                </div>
+
+                            <button onclick="salvarEdicaoSala()" class="btn-acao btn-full btn-azul-margin">
+                                Salvar Alterações
+                            </button>
+                            <button onclick="apagarSala()" class="btn-acao btn-full btn-vermelho-margin">
+                                Excluir Sala
+                            </button>
+                        </div>
+                    </div>
+                </div>
+        </div> 
+        </div>       
+    </div>
+</div>
+
+<div id="equipamentos" class="equipamentos">
+    <div class="headercard">
+        <h2>Gerenciar de Equipamentos</h2>
+        <button class="buttoncard" onclick="voltar()">Voltar</button>
+    </div>
+    <div></div>
+</div>
+
+<script src='script.js'></script>
+</article>
+<footer>
+    <span>⌃</span>
+    <h3>Serviços de Acesso Público</h3>
+</footer>
+</body>
+</html>

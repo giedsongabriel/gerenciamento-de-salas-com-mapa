@@ -1,0 +1,73 @@
+<!DOCTYPE html> 
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva de sala</title>
+    <link rel="icon" type="image/png" href="Gemini_Generated_Image_dkm4t1dkm4t1dkm4__1_-removebg-preview.png">
+    <!-- Arquivos CSS do Leaflet via CDN oficial do unpkg -->
+   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+   
+    <style>
+        /* Garante que o mapa ocupe espaço visível na tela */
+        #map { 
+            height: 400px; 
+            width: 400px; 
+            margin: 0;
+            padding: 0;
+        }
+        body { margin: 0; padding: 20px; font-family: sans-serif; }
+        .texto-sala{
+            background-color: none;
+            color: white;
+        }
+        .leaflet-tooltip.texto-sala {
+            display: block;
+            background-color: transparent; /* Remove o fundo branco/amarelo */
+            border: none;                  /* Remove a borda padrão do balão */
+            box-shadow: none;              /* Remove a sombra */
+            color: white;                  /* Cor do texto (mude para 'black' se preferir) */
+            font-weight: bold;             /* Deixa o texto em negrito */
+            font-size: 12px;               /* Tamanho da fonte */
+            text-shadow: 1px 1px 2px black; /* Adiciona um contorno preto de leve para ler melhor */
+            
+            max-width: 70px;                          /* Não deixa o texto esticar mais do que a largura da sala pequena */
+            white-space: nowrap;                      /* Garante que o nome fique em uma única linha */
+            overflow: hidden;                         /* Corta o texto se ele for maior que o espaço */
+            text-overflow: ellipsis;                  /* Adiciona "..." caso o nome seja grande demais para o espaço */
+            text-align: center;
+        }
+        .botao-customizado{
+            color: black;
+            background-color: antiquewhite;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Gerenciar Salas</h2>
+    <div style="display: flex;flex-direction: row; gap: 10px;">
+        <div id="map"></div>
+        <div>
+            <button onclick="reset()">reset</button>
+        </div>
+        <div id="painel-lateral" style="width: 25%; height: 100%; background: #f9f9f9; padding: 20px; box-sizing: border-box; border-left: 2px solid #ccc; overflow-y: auto;">
+            
+            <h3>Selecione um local:</h3>
+            <div id="botoes-salas-container" style="display: flex;flex-direction: column; gap: 10px;">
+                <p id="aviso-vazio" style="color: #777; font-style: italic; font-size: 14px; margin: 5px 0; text-align: center;">
+                    Nenhuma sala criada. Comunique com a diretoria para criar uma sala para começar!
+                </p>
+           </div>
+            <hr style="margin: 20px 0;">
+
+
+            <div id="conteudo-sala">
+                <p style="color: #777;">Clique em um botão acima ou em um ponto no mapa para ver os detalhes da sala aqui.</p>
+            </div>
+        </div>    
+    </div>
+    <script src='aluno.js'></script>
+</body>
+</html>
